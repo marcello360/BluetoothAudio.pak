@@ -1,22 +1,10 @@
 #!/bin/bash
-# bt-pair-audio - Pair with a Bluetooth audio device
-# Args: MAC [PIN]
-# Returns: 0 on success, 1 on failure
-
-# Phase 0: Stub implementation
 
 MAC="${1:-}"
 PIN="${2:-}"
 
-echo "bt-pair-audio: Not yet implemented (Phase 0)"
+echo "bt-pair-audio: Not yet implemented"
 echo "Would pair with device: $MAC"
 [ -n "$PIN" ] && echo "Using PIN: $PIN"
-
-# TODO Phase 2:
-# - Check device is in range
-# - Initiate pairing
-# - Handle PIN if provided
-# - Trust device
-# - Store pairing info
 
 exit 1

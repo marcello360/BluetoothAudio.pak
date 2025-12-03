@@ -4,7 +4,7 @@
 
 A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for the RG35XX Plus family of handheld devices (RG35XX Plus, RG35XX H, RG34XX SP, and variants).
 
-## 🎯 Project Vision
+## Project Vision
 
 ### Primary Goals
 - **Easy Pairing**: Simple interface to pair Bluetooth headphones and speakers
@@ -16,7 +16,7 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 - Basic Bluetooth controller support (pair/connect/disconnect)
 - Multi-platform support for other MinUI-compatible handhelds
 
-## 🎮 Target Hardware
+## Target Hardware
 
 ### Hard Requirements
 - **Platform**: rg35xxplus (RG35XX Plus, RG35XX H, RG35XX/34XX variants including SP)
@@ -30,21 +30,21 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 - Acting as a Bluetooth audio source (transmitting audio to other devices)
 - Advanced BT profiles (keyboards, mice, phone integration)
 
-## ✨ Features
+## Features
 
 ### Current Status
-🚧 **In Development** - Phase 0 (Project Setup)
+**In Development** - Phase 0 (Project Setup)
 
 ### Planned Features
 
 #### Core Functionality
-- ✅ Turn Bluetooth on/off
-- ✅ Scan for audio devices (A2DP-capable)
-- ✅ Pair and connect headphones/speakers
-- ✅ Manage paired devices
-- ✅ Auto-start Bluetooth on boot
-- ✅ Auto-reconnect to preferred device
-- ✅ Seamless audio routing between speakers and Bluetooth
+- Turn Bluetooth on/off
+- Scan for audio devices (A2DP-capable)
+- Pair and connect headphones/speakers
+- Manage paired devices
+- Auto-start Bluetooth on boot
+- Auto-reconnect to preferred device
+- Seamless audio routing between speakers and Bluetooth
 
 #### User Experience
 - Clean MinUI-style interface using native tools
@@ -55,7 +55,7 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 - Audio test functionality
 - Debug and log viewing
 
-## 🏗️ Architecture
+## Architecture
 
 ### Pak Structure
 ```
@@ -111,7 +111,7 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 - Non-interactive reconnection to preferred device
 - Graceful fallback to speakers if connection fails
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 - MinUI or NextUI installed on supported device
@@ -120,7 +120,7 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 ### Install Steps
 *Coming soon - installation instructions will be provided when releases are available*
 
-## 📖 Usage
+## Usage
 
 ### Basic Workflow
 
@@ -146,13 +146,13 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
      - Test audio output
 
 ### Important Notes
-⚠️ **Audio Routing**: Enable Bluetooth audio before launching games. Changes during gameplay may require restarting the game to take effect.
+**Audio Routing**: Enable Bluetooth audio before launching games. Changes during gameplay may require restarting the game to take effect.
 
-⚠️ **Latency**: Bluetooth audio has inherent latency. This may be noticeable in rhythm games or games with precise audio timing.
+**Latency**: Bluetooth audio has inherent latency. This may be noticeable in rhythm games or games with precise audio timing.
 
-⚠️ **Power Consumption**: Bluetooth increases battery drain. Disable when not needed.
+**Power Consumption**: Bluetooth increases battery drain. Disable when not needed.
 
-## 🛠️ Development
+## Development
 
 ### Project Status
 
@@ -175,7 +175,7 @@ See [ROADMAP.md](docs/ROADMAP.md) for detailed development phases.
 
 *Build instructions coming soon*
 
-## 📋 Known Issues & Limitations
+## Known Issues & Limitations
 
 ### Current Limitations
 - Audio routing changes may require restarting emulators
@@ -194,22 +194,22 @@ See [ROADMAP.md](docs/ROADMAP.md) for detailed development phases.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed technical information and potential roadblocks.
 
-## 📄 License
+## License
 
 *License to be determined - placeholder*
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - MinUI/NextUI developers for the excellent retro gaming platform
 - Community members working on RG35XX Plus improvements
 - BlueZ and BlueALSA projects
 
-## 📞 Support
+## Support
 
 *Support channels to be determined*
 
 ---
 
-**Status**: 🚧 Early Development  
+**Status**: Early Development  
 **Version**: 0.1.0-alpha  
 **Last Updated**: December 2025

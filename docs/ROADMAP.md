@@ -4,7 +4,7 @@
 
 This document outlines the development phases for BluetoothAudio.pak, from initial skeleton to feature-complete release.
 
-## Phase 0 – Project Setup ✅ IN PROGRESS
+## Phase 0 – Project Setup [IN PROGRESS]
 
 **Goal**: Establish repository, documentation, and basic project structure
 

@@ -1,17 +1,8 @@
 #!/bin/bash
-# bt-disconnect-audio - Disconnect audio device
-# Args: MAC
-# Returns: 0 on success
-
-# Phase 0: Stub implementation
 
 MAC="${1:-}"
 
-echo "bt-disconnect-audio: Not yet implemented (Phase 0)"
+echo "bt-disconnect-audio: Not yet implemented"
 echo "Would disconnect device: $MAC"
-
-# TODO Phase 2:
-# - Disconnect device
-# - Switch ALSA back to speakers
 
 exit 1

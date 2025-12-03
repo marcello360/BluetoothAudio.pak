@@ -1,19 +1,6 @@
 #!/bin/bash
-# bt-service-on - Start Bluetooth stack and audio daemon
-# Returns: 0 on success, 1 on failure
 
-# Phase 0: Stub implementation
-
-echo "bt-service-on: Not yet implemented (Phase 0)"
+echo "bt-service-on: Not yet implemented"
 echo "This script will start the Bluetooth stack and audio daemon"
-
-# TODO Phase 1:
-# - Check if already running
-# - rfkill unblock bluetooth
-# - Start D-Bus if needed
-# - Start bluetoothd
-# - Power on adapter
-# - Start BlueALSA daemon
-# - Verify all services running
 
 exit 1

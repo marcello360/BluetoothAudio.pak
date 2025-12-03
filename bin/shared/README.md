@@ -2,10 +2,6 @@
 
 Platform-agnostic Bluetooth and audio management scripts.
 
-## Current Status
-
-**Phase 0** - All scripts are stubs for project setup.
-
 ## Scripts
 
 - `bt-service-on` - Start Bluetooth stack and audio daemon
@@ -16,9 +12,3 @@ Platform-agnostic Bluetooth and audio management scripts.
 - `bt-connect-audio` - Connect to paired device
 - `bt-disconnect-audio` - Disconnect device
 - `bt-unpair-audio` - Remove device pairing
-
-## Implementation Plan
-
-These scripts will be implemented in:
-- **Phase 1**: Service management (on/off/status)
-- **Phase 2**: Audio pairing and connection

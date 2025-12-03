@@ -4,7 +4,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ## Project Status
 
-🚧 **Early Development** - The project is in Phase 0 (initial setup). Core functionality is not yet implemented.
+**Early Development** - The project is in Phase 0 (initial setup). Core functionality is not yet implemented.
 
 ## How to Contribute
 
