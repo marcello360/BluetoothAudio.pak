@@ -28,9 +28,9 @@
     "alsa": true
   },
   "links": {
-    "repository": "https://github.com/nvermulm/BluetoothAudio.pak",
-    "issues": "https://github.com/nvermulm/BluetoothAudio.pak/issues",
-    "documentation": "https://github.com/nvermulm/BluetoothAudio.pak/blob/main/README.md"
+    "repository": "https://github.com/marcello360/BluetoothAudio.pak",
+    "issues": "https://github.com/marcello360/BluetoothAudio.pak/issues",
+    "documentation": "https://github.com/marcello360/BluetoothAudio.pak/blob/main/README.md"
   },
   "license": "TBD",
   "compatibility": {

@@ -51,3 +51,4 @@ scratch/
 .userdata/**
 !.userdata/.gitkeep
 !.userdata/**/.gitkeep
+GITHUB_SETUP.md
