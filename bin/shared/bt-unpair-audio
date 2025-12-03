@@ -1,0 +1,18 @@
+#!/bin/bash
+# bt-unpair-audio - Remove pairing for device
+# Args: MAC
+# Returns: 0 on success
+
+# Phase 0: Stub implementation
+
+MAC="${1:-}"
+
+echo "bt-unpair-audio: Not yet implemented (Phase 0)"
+echo "Would unpair device: $MAC"
+
+# TODO Phase 2:
+# - Disconnect if connected
+# - Remove device via bluetoothctl
+# - Clear from cache
+
+exit 1

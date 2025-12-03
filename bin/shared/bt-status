@@ -1,0 +1,26 @@
+#!/bin/bash
+# bt-status - Query Bluetooth and audio status
+# Returns: 0 always
+# Output: JSON-like status
+
+# Phase 0: Stub implementation
+
+cat << 'EOF'
+{
+  "bluetooth": "not_implemented",
+  "adapter_powered": false,
+  "audio_sink": "unknown",
+  "connected_device": null,
+  "device_mac": null,
+  "phase": 0,
+  "message": "Stub implementation - Phase 0"
+}
+EOF
+
+# TODO Phase 1:
+# - Query bluetoothctl for adapter state
+# - Check if audio daemon is running
+# - Determine current ALSA device
+# - Check for connected A2DP devices
+
+exit 0

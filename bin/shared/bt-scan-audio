@@ -1,0 +1,16 @@
+#!/bin/bash
+# bt-scan-audio - Scan for A2DP-capable Bluetooth devices
+# Returns: 0 on success, 1 on failure
+# Output: List of devices (one per line, format: NAME|MAC|SIGNAL)
+
+# Phase 0: Stub implementation
+
+echo "bt-scan-audio: Not yet implemented (Phase 0)"
+
+# TODO Phase 2:
+# - Start Bluetooth scan
+# - Filter for A2DP-capable devices
+# - Format output as NAME|MAC|SIGNAL
+# - Return device list
+
+exit 1

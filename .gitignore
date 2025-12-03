@@ -1,0 +1,53 @@
+# User data and runtime files
+.userdata/
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Backup files
+*.bak
+*.backup
+
+# Compiled/generated files
+*.o
+*.so
+*.a
+*.exe
+
+# Test files and outputs
+test_output/
+*.test
+
+# Package files
+*.zip
+*.tar.gz
+*.pak
+
+# OS-specific files
+desktop.ini
+.directory
+
+# Development and testing
+dev_notes.txt
+scratch/
+.env
+
+# Git attributes
+.gitattributes
+
+# Keep directory structure but ignore contents
+.userdata/**
+!.userdata/.gitkeep
+!.userdata/**/.gitkeep

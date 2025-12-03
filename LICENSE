@@ -1,0 +1,29 @@
+LICENSE TO BE DETERMINED
+
+This project currently does not have a formal license.
+
+Common options for open-source projects include:
+
+1. MIT License
+   - Very permissive
+   - Allows commercial use
+   - Minimal restrictions
+
+2. GPL v3
+   - Copyleft license
+   - Derivatives must also be open source
+   - Strong community protection
+
+3. Apache 2.0
+   - Permissive like MIT
+   - Includes patent protection
+   - Requires change documentation
+
+4. BSD 3-Clause
+   - Permissive
+   - Cannot use project name for endorsement
+   - Similar to MIT
+
+Please select an appropriate license before the first public release.
+
+Until a license is chosen, all rights are reserved by the author(s).

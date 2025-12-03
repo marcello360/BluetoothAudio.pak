@@ -1,0 +1,48 @@
+{
+  "name": "BluetoothAudio.pak",
+  "description": "Bluetooth audio support for MinUI/NextUI - connect headphones and speakers",
+  "version": "0.1.0-alpha",
+  "author": "nvermulm",
+  "release_date": "2025-12-03",
+  "platform": "rg35xxplus",
+  "min_minui_version": "2024-10-01",
+  "icon": "res/icon.png",
+  "executable": "launch.sh",
+  "category": "tools",
+  "tags": [
+    "bluetooth",
+    "audio",
+    "headphones",
+    "speakers",
+    "a2dp"
+  ],
+  "features": [
+    "Pair Bluetooth audio devices",
+    "Auto-reconnect to preferred device",
+    "Auto-start on boot",
+    "Simple MinUI-style interface"
+  ],
+  "requirements": {
+    "bluetooth_hardware": true,
+    "bluez": ">=5.50",
+    "alsa": true
+  },
+  "links": {
+    "repository": "https://github.com/nvermulm/BluetoothAudio.pak",
+    "issues": "https://github.com/nvermulm/BluetoothAudio.pak/issues",
+    "documentation": "https://github.com/nvermulm/BluetoothAudio.pak/blob/main/README.md"
+  },
+  "license": "TBD",
+  "compatibility": {
+    "rg35xxplus": true,
+    "rg35xxh": true,
+    "rg34xxsp": true,
+    "tested_devices": []
+  },
+  "warnings": [
+    "Bluetooth audio has inherent latency (100-200ms)",
+    "May increase battery consumption",
+    "Audio routing changes may require restarting emulators",
+    "WiFi and Bluetooth may interfere on some devices"
+  ]
+}
