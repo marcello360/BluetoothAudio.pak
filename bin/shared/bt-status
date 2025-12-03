@@ -1,14 +1,70 @@
 #!/bin/bash
 
-cat << 'EOF'
+check_command() {
+    command -v "$1" >/dev/null 2>&1
+}
+
+check_running() {
+    pgrep -x "$1" >/dev/null 2>&1
+}
+
+bluetooth_status="off"
+adapter_powered="false"
+adapter_address="null"
+rfkill_status="unknown"
+daemon_running="false"
+audio_sink="speakers"
+connected_device="null"
+device_mac="null"
+
+if ! check_command bluetoothctl; then
+    bluetooth_status="not_available"
+elif check_running bluetoothd; then
+    daemon_running="true"
+    bluetooth_status="on"
+    
+    bt_info=$(echo "show" | bluetoothctl 2>/dev/null)
+    
+    if echo "$bt_info" | grep -q "Powered: yes"; then
+        adapter_powered="true"
+    fi
+    
+    if echo "$bt_info" | grep -q "Address:"; then
+        addr=$(echo "$bt_info" | grep "Address:" | head -1 | awk '{print $2}')
+        adapter_address="\"$addr\""
+    fi
+    
+    devices=$(echo "devices" | bluetoothctl 2>/dev/null)
+    if echo "$devices" | grep -q "Device"; then
+        connected=$(echo "info" | bluetoothctl 2>/dev/null | grep "Connected: yes" | head -1)
+        if [ -n "$connected" ]; then
+            dev_mac=$(echo "$devices" | head -1 | awk '{print $2}')
+            dev_name=$(echo "$devices" | head -1 | cut -d' ' -f3-)
+            device_mac="\"$dev_mac\""
+            connected_device="\"$dev_name\""
+            audio_sink="bluetooth"
+        fi
+    fi
+fi
+
+if check_command rfkill; then
+    if rfkill list bluetooth 2>/dev/null | grep -q "Soft blocked: no"; then
+        rfkill_status="unblocked"
+    elif rfkill list bluetooth 2>/dev/null | grep -q "Soft blocked: yes"; then
+        rfkill_status="blocked"
+    fi
+fi
+
+cat << EOF
 {
-  "bluetooth": "not_implemented",
-  "adapter_powered": false,
-  "audio_sink": "unknown",
-  "connected_device": null,
-  "device_mac": null,
-  "phase": 0,
-  "message": "Stub implementation"
+  "bluetooth": "$bluetooth_status",
+  "daemon_running": $daemon_running,
+  "adapter_powered": $adapter_powered,
+  "adapter_address": $adapter_address,
+  "rfkill_status": "$rfkill_status",
+  "audio_sink": "$audio_sink",
+  "connected_device": $connected_device,
+  "device_mac": $device_mac
 }
 EOF
 

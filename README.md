@@ -33,7 +33,7 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 ## Features
 
 ### Current Status
-**In Development** - Phase 0 (Project Setup)
+**In Development** - Phase 1 (Bluetooth Stack Bring-Up)
 
 ### Planned Features
 
@@ -158,7 +158,7 @@ A MinUI/NextUI pak that provides simple, reliable Bluetooth audio support for th
 
 See [ROADMAP.md](docs/ROADMAP.md) for detailed development phases.
 
-**Current Phase**: Phase 0 - Project Setup & Repository Initialization
+**Current Phase**: Phase 1 - Bluetooth Stack Bring-Up
 
 ### Technical Stack
 - **Bluetooth**: BlueZ (bluetoothd, bluetoothctl)

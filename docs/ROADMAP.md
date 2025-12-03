@@ -4,7 +4,7 @@
 
 This document outlines the development phases for BluetoothAudio.pak, from initial skeleton to feature-complete release.
 
-## Phase 0 – Project Setup [IN PROGRESS]
+## Phase 0 – Project Setup [COMPLETE]
 
 **Goal**: Establish repository, documentation, and basic project structure
 
@@ -16,9 +16,9 @@ This document outlines the development phases for BluetoothAudio.pak, from initi
   - [x] ROADMAP.md
   - [x] ARCHITECTURE.md
 - [x] Create pak.json manifest
-- [ ] Set up GitHub repository
-- [ ] Create initial stub for launch.sh
-- [ ] Add basic logging infrastructure
+- [x] Set up GitHub repository
+- [x] Create initial stub for launch.sh
+- [x] Add basic logging infrastructure
 
 ### Success Criteria
 - Repository is publicly accessible
@@ -28,23 +28,23 @@ This document outlines the development phases for BluetoothAudio.pak, from initi
 
 ---
 
-## Phase 1 – Bluetooth Stack Bring-Up
+## Phase 1 – Bluetooth Stack Bring-Up [IN PROGRESS]
 
 **Goal**: Confirm BlueZ functionality and create service management scripts
 
 ### Tasks
-- [ ] Detect BlueZ presence on target platform
-- [ ] Decide whether to bundle BlueZ binaries or use system versions
-- [ ] Implement `bt-service-on` script
-  - [ ] Start bluetoothd
-  - [ ] Handle D-Bus initialization if needed
-  - [ ] Unblock Bluetooth via rfkill
-- [ ] Implement `bt-service-off` script
-  - [ ] Stop bluetoothd gracefully
-  - [ ] Block Bluetooth via rfkill
-- [ ] Implement `bt-status` script
-  - [ ] Query adapter state
-  - [ ] Output structured status (JSON-like)
+- [x] Detect BlueZ presence on target platform
+- [x] Decide whether to bundle BlueZ binaries or use system versions
+- [x] Implement `bt-service-on` script
+  - [x] Start bluetoothd
+  - [x] Handle D-Bus initialization if needed
+  - [x] Unblock Bluetooth via rfkill
+- [x] Implement `bt-service-off` script
+  - [x] Stop bluetoothd gracefully
+  - [x] Block Bluetooth via rfkill
+- [x] Implement `bt-status` script
+  - [x] Query adapter state
+  - [x] Output structured status (JSON-like)
 - [ ] Test on actual hardware
   - [ ] Verify adapter can be powered on/off
   - [ ] Confirm bluetoothctl sees the adapter

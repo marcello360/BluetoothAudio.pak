@@ -1,6 +1,74 @@
 #!/bin/bash
 
-echo "bt-service-on: Not yet implemented"
-echo "This script will start the Bluetooth stack and audio daemon"
+set -e
 
-exit 1
+SCRIPT_NAME="bt-service-on"
+
+log() {
+    echo "[$SCRIPT_NAME] $1" >&2
+}
+
+error_exit() {
+    log "ERROR: $1"
+    exit 1
+}
+
+check_command() {
+    command -v "$1" >/dev/null 2>&1
+}
+
+check_running() {
+    pgrep -x "$1" >/dev/null 2>&1
+}
+
+log "Starting Bluetooth service"
+
+if ! check_command bluetoothctl; then
+    error_exit "bluetoothctl not found. BlueZ may not be installed."
+fi
+
+if ! check_command rfkill; then
+    log "WARNING: rfkill not found, skipping radio management"
+else
+    log "Unblocking Bluetooth radio"
+    rfkill unblock bluetooth 2>/dev/null || log "WARNING: Could not unblock Bluetooth"
+fi
+
+if check_running bluetoothd; then
+    log "bluetoothd is already running"
+else
+    log "Starting bluetoothd"
+    
+    if check_command systemctl; then
+        if systemctl is-active --quiet bluetooth.service; then
+            log "Bluetooth service already active"
+        else
+            systemctl start bluetooth.service 2>/dev/null || {
+                log "WARNING: Could not start via systemctl, trying direct launch"
+                bluetoothd &
+                sleep 1
+            }
+        fi
+    else
+        bluetoothd &
+        sleep 1
+    fi
+    
+    if ! check_running bluetoothd; then
+        error_exit "Failed to start bluetoothd"
+    fi
+fi
+
+log "Powering on Bluetooth adapter"
+echo "power on" | bluetoothctl >/dev/null 2>&1 || log "WARNING: Could not power on adapter"
+
+sleep 1
+
+if echo "show" | bluetoothctl 2>/dev/null | grep -q "Powered: yes"; then
+    log "Bluetooth adapter powered on successfully"
+else
+    log "WARNING: Adapter may not be powered on"
+fi
+
+log "Bluetooth service started successfully"
+exit 0

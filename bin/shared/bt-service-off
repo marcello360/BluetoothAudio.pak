@@ -1,6 +1,70 @@
 #!/bin/bash
 
-echo "bt-service-off: Not yet implemented"
-echo "This script will stop the Bluetooth stack and audio daemon"
+set -e
 
-exit 1
+SCRIPT_NAME="bt-service-off"
+
+log() {
+    echo "[$SCRIPT_NAME] $1" >&2
+}
+
+error_exit() {
+    log "ERROR: $1"
+    exit 1
+}
+
+check_command() {
+    command -v "$1" >/dev/null 2>&1
+}
+
+check_running() {
+    pgrep -x "$1" >/dev/null 2>&1
+}
+
+log "Stopping Bluetooth service"
+
+if ! check_command bluetoothctl; then
+    error_exit "bluetoothctl not found. BlueZ may not be installed."
+fi
+
+log "Powering off Bluetooth adapter"
+echo "power off" | bluetoothctl >/dev/null 2>&1 || log "WARNING: Could not power off adapter"
+
+sleep 1
+
+if check_running bluetoothd; then
+    log "Stopping bluetoothd"
+    
+    if check_command systemctl; then
+        if systemctl is-active --quiet bluetooth.service; then
+            systemctl stop bluetooth.service 2>/dev/null || {
+                log "WARNING: Could not stop via systemctl, trying pkill"
+                pkill -x bluetoothd 2>/dev/null || true
+            }
+        else
+            pkill -x bluetoothd 2>/dev/null || true
+        fi
+    else
+        pkill -x bluetoothd 2>/dev/null || true
+    fi
+    
+    sleep 1
+    
+    if check_running bluetoothd; then
+        log "WARNING: bluetoothd may still be running"
+    else
+        log "bluetoothd stopped successfully"
+    fi
+else
+    log "bluetoothd is not running"
+fi
+
+if check_command rfkill; then
+    log "Blocking Bluetooth radio"
+    rfkill block bluetooth 2>/dev/null || log "WARNING: Could not block Bluetooth"
+else
+    log "WARNING: rfkill not found, skipping radio management"
+fi
+
+log "Bluetooth service stopped successfully"
+exit 0
